@@ -187,6 +187,10 @@ onUnmounted(() => { if (pollTimer) clearInterval(pollTimer); });
             </div>
           </template>
           <div v-else class="divide-y divide-border-light">
+            <div v-if="appointments.length === 0"
+              class="flex flex-col items-center justify-center py-12 text-center min-h-50">
+              <p class="text-sm text-text-muted">No upcoming appointments</p>
+            </div>
             <div v-for="apt in appointments" :key="apt.id"
               class="flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors">
               <div class="flex items-center gap-3">

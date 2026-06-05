@@ -13,7 +13,7 @@ export type PageProps<
     };
 };
 
-export type Mood = 'happy' | 'sad' | 'anxious' | 'neutral' | 'drained' | 'stressed';
+export type Mood = 'excited' | 'content' | 'drained' | 'stressed';
 export type PostStatus = 'flagged' | 'safe';
 export type PostFilter = 'All' | 'Flagged' | 'Safe';
 
@@ -21,6 +21,19 @@ export interface PostFilters {
     status:  string | null;
     section: string | null;
     mood:    string | null;
+    sort:    'asc' | 'desc';
+}
+
+export interface PaginationMeta {
+    current_page: number;
+    last_page:    number;
+    per_page:     number;
+    total:        number;
+}
+
+export interface PaginatedPosts {
+    data: Post[];
+    meta: PaginationMeta;
 }
 
 export interface Post {

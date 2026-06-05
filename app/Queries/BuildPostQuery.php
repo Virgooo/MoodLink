@@ -4,7 +4,7 @@ namespace App\Queries;
 
 use App\Models\Post;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class BuildPostQuery
 {
@@ -15,36 +15,38 @@ class BuildPostQuery
             ->fromVerifiedStudents();
     }
 
-    public function listLatest(): Collection
+    private const PER_PAGE = 12;
+
+    public function listLatest(string $sort = 'desc'): LengthAwarePaginator
     {
         return $this->baseQuery()
-            ->orderByDesc('datetime')
-            ->get();
+            ->orderBy('datetime', $sort)
+            ->paginate(self::PER_PAGE);
     }
 
-    public function listBySection(string $section): Collection
+    public function listBySection(string $section, string $sort = 'desc'): LengthAwarePaginator
     {
         return $this->baseQuery()
             ->whereHas('student', fn (Builder $q) =>
                 $q->verified()->where('section', $section)
             )
-            ->orderByDesc('datetime')
-            ->get();
+            ->orderBy('datetime', $sort)
+            ->paginate(self::PER_PAGE);
     }
 
-    public function listByMood(string $mood): Collection
+    public function listByMood(string $mood, string $sort = 'desc'): LengthAwarePaginator
     {
         return $this->baseQuery()
             ->where('mood', $mood)
-            ->orderByDesc('datetime')
-            ->get();
+            ->orderBy('datetime', $sort)
+            ->paginate(self::PER_PAGE);
     }
 
-    public function listByStatus(string $status): Collection
+    public function listByStatus(string $status, string $sort = 'desc'): LengthAwarePaginator
     {
         return $this->baseQuery()
             ->where('status', $status)
-            ->orderByDesc('datetime')
-            ->get();
+            ->orderBy('datetime', $sort)
+            ->paginate(self::PER_PAGE);
     }
 }

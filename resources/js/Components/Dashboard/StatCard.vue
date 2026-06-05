@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
+
 const colorClass = {
   orange: 'bg-card-orange',
   green: 'bg-card-green',
@@ -9,7 +11,7 @@ const colorClass = {
 const props = withDefaults(defineProps<{
   title: string;
   value: number | string;
-  icon: string;
+  icon: Component;
   color?: 'orange' | 'green' | 'red' | 'blue';
   change?: string | null;
   changeUp?: boolean;
@@ -36,7 +38,7 @@ const props = withDefaults(defineProps<{
         </p>
       </div>
       <div v-if="icon" class="shrink-0 w-11 h-11 flex items-center justify-center rounded-xl bg-white/15">
-        <i :class="[icon, 'text-xl text-white']" />
+        <component :is="icon" class="w-5 h-5 text-white" />
       </div>
     </div>
   </div>

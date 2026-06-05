@@ -4,13 +4,25 @@ import type { Post } from '@/types';
 defineProps<{ post: Post }>();
 defineEmits<{ 'toggle-flag': []; view: [] }>();
 
-const MOOD_EMOJI: Record<string, string> = {
-    happy:    '😊',
-    sad:      '😢',
-    anxious:  '😰',
-    neutral:  '😐',
-    drained:  '😞',
-    stressed: '😤',
+const MOOD_DOT: Record<string, string> = {
+    excited:  'bg-amber-400',
+    content:  'bg-green-500',
+    drained:  'bg-purple-400',
+    stressed: 'bg-orange-500',
+};
+
+const MOOD_BADGE: Record<string, string> = {
+    excited:  'bg-amber-50 text-amber-500 border border-amber-300',
+    content:  'bg-green-50 text-green-600 border border-green-300',
+    drained:  'bg-purple-50 text-purple-500 border border-purple-300',
+    stressed: 'bg-orange-50 text-orange-500 border border-orange-300',
+};
+
+const MOOD_LABEL: Record<string, string> = {
+    excited:  'Excited',
+    content:  'Content',
+    drained:  'Drained',
+    stressed: 'Stressed',
 };
 </script>
 
@@ -37,8 +49,9 @@ const MOOD_EMOJI: Record<string, string> = {
                 </div>
             </div>
 
-            <span class="text-xl leading-none shrink-0">
-                {{ MOOD_EMOJI[post.mood?.toLowerCase() ?? ''] ?? '😶' }}
+            <span :class="['inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full shrink-0', MOOD_BADGE[post.mood?.toLowerCase() ?? ''] ?? 'bg-gray-100 text-gray-500 border border-gray-200']">
+                <span :class="['w-2 h-2 rounded-full', MOOD_DOT[post.mood?.toLowerCase() ?? ''] ?? 'bg-gray-400']"></span>
+                {{ MOOD_LABEL[post.mood?.toLowerCase() ?? ''] ?? post.mood }}
             </span>
         </div>
 

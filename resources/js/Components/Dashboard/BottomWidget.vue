@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CalendarDaysIcon, ExclamationCircleIcon } from '@heroicons/vue/24/outline';
+
 withDefaults(defineProps<{
   appointmentsTotal?: number;
   appointmentsUrgent?: number;
@@ -20,7 +22,7 @@ withDefaults(defineProps<{
       <div
         class="shrink-0 w-12 sm:w-14 h-12 sm:h-14 flex items-center justify-center rounded-lg bg-stat-icon-neutral-bg"
         aria-label="Appointments">
-        <i class="fas fa-calendar text-xl sm:text-2xl text-stat-icon-neutral-text" />
+        <CalendarDaysIcon class="w-6 h-6 text-stat-icon-neutral-text" />
       </div>
 
       <div class="flex-1 min-w-0">
@@ -44,7 +46,7 @@ withDefaults(defineProps<{
       class="bg-stat-card-bg rounded-xl p-4 sm:p-5 flex items-center gap-4 sm:gap-5 border border-stat-card-border min-h-20">
       <div class="shrink-0 w-12 sm:w-14 h-12 sm:h-14 flex items-center justify-center rounded-lg bg-stat-icon-danger-bg"
         aria-label="Escalation Requests">
-        <i class="fas fa-exclamation-circle text-xl sm:text-2xl text-stat-icon-danger-text" />
+        <ExclamationCircleIcon class="w-6 h-6 text-stat-icon-danger-text" />
       </div>
 
       <div class="flex-1 min-w-0">

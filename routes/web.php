@@ -16,6 +16,10 @@ Route::get('/', fn() => Inertia::render('Welcome', [
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
+Route::get('/user-management', fn () => Inertia::render('UserManagement/Index'))
+    ->name('user-management.index');
+Route::get('/summary', fn () => Inertia::render('Summary/Index'))
+    ->name('summary.index');
     Route::get('/post-management', [PostManagementController::class, 'index'])
         ->name('post-management.index');
     Route::patch('/post-management/{post}/toggle-status', [PostManagementController::class, 'toggleFlag'])

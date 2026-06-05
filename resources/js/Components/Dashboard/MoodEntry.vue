@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { FlagIcon, CheckIcon } from '@heroicons/vue/24/outline';
+
 type Mood = 'happy' | 'sad' | 'anxious' | 'neutral';
 
 withDefaults(defineProps<{
@@ -45,11 +47,11 @@ const moodEmoji: Record<Mood, string> = {
       <div class="mt-2 flex items-center gap-2">
         <span v-if="flagged"
           class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-flagged-badge-bg text-flagged-badge-text text-xs font-medium">
-          <i class="fas fa-flag text-[10px]" /> Flagged
+          <FlagIcon class="w-3 h-3" /> Flagged
         </span>
         <span v-else
           class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-safe-bg text-status-safe text-xs font-medium">
-          <i class="fas fa-check text-[10px]" /> Safe
+          <CheckIcon class="w-3 h-3" /> Safe
         </span>
       </div>
     </div>

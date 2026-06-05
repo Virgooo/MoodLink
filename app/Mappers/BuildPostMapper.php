@@ -4,7 +4,7 @@ namespace App\Mappers;
 
 use App\DTOs\PostWithStudentDTO;
 use App\Models\Post;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 
 class BuildPostMapper
@@ -31,8 +31,19 @@ class BuildPostMapper
         );
     }
 
-    public function toDTOCollection(Collection $posts): array
+    public function toDTOPaginated(LengthAwarePaginator $paginator): array
     {
-        return $posts->map(fn(Post $post) => $this->toDTO($post))->values()->all();
+        return [
+            'data' => $paginator->getCollection()
+                ->map(fn(Post $post) => $this->toDTO($post))
+                ->values()
+                ->all(),
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page'    => $paginator->lastPage(),
+                'per_page'     => $paginator->perPage(),
+                'total'        => $paginator->total(),
+            ],
+        ];
     }
 }
